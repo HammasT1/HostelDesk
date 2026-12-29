@@ -25,13 +25,19 @@ public class Database(string connectionString)
         using (var check = new SqlCommand("SELECT COUNT(*) FROM sys.databases WHERE name = @name", master))
         {
             check.Parameters.AddWithValue("@name", Name);
-            if (Convert.ToInt32(check.ExecuteScalar()) > 0) return false;
+            if (Convert.ToInt32(check.ExecuteScalar()) > 0)
+            {
+                using var existing = Open(Name);
+                Run(existing, "IF OBJECT_ID('dbo.AuditLog', 'U') IS NULL CREATE TABLE AuditLog (AuditId INT IDENTITY(1,1) PRIMARY KEY, ActorId INT NULL REFERENCES Users(UserId), Action NVARCHAR(80) NOT NULL, Details NVARCHAR(500) NOT NULL, CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME())");
+                return false;
+            }
         }
         Run(master, $"CREATE DATABASE {Quote(Name)}");
         try
         {
             using var connection = Open(Name);
             RunScript(connection, "Schema.sql");
+            Run(connection, "CREATE TABLE AuditLog (AuditId INT IDENTITY(1,1) PRIMARY KEY, ActorId INT NULL REFERENCES Users(UserId), Action NVARCHAR(80) NOT NULL, Details NVARCHAR(500) NOT NULL, CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME())");
             if (withSampleData) RunScript(connection, "SampleData.sql");
         }
         catch
@@ -125,6 +131,7 @@ public class UnitOfWork(string connectionString, bool withTransaction) : DbSessi
     public LedgerRepository Ledger => new(this);
     public ApprovalRepository Approvals => new(this);
     public ReportRepository Reports => new(this);
+    public AuditRepository Audit => new(this);
 
     /// <summary>The server's clock, so that every PC agrees on what "late" means.</summary>
     public DateTime Now() => Scalar<DateTime>("SELECT SYSDATETIME()");

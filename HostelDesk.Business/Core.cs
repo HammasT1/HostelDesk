@@ -84,6 +84,7 @@ public class AppServices
         Ledger = new LedgerService(database, session, Approvals);
         Reports = new ReportService(database, session, Approvals);
         Backups = new BackupService(database, session);
+        Audit = new AuditService(database, session);
     }
 
     public Session Session { get; }
@@ -97,4 +98,5 @@ public class AppServices
     public LedgerService Ledger { get; }
     public ReportService Reports { get; }
     public BackupService Backups { get; }
+    public AuditService Audit { get; }
 }

@@ -42,6 +42,7 @@ public partial class MainForm : Form, IMessageFilter
         AddMenu("Mess billing", () => new MessBillingScreen(_app), Role.Accountant);
         AddMenu("Approval centre", () => new ApprovalsScreen(_app), Role.Warden, Role.Admin);
         AddMenu("Approval history", () => new ApprovalHistoryScreen(_app), Role.Warden, Role.Admin);
+        AddMenu("Security audit log", () => new AuditScreen(_app), Role.Admin);
         AddMenu("Reports", () => new ReportsScreen(_app));
         AddMenu("User accounts", () => new UsersScreen(_app), Role.Admin);
         AddMenu("Backup and restore", () => new BackupScreen(_app), Role.Admin);

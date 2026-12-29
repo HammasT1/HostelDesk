@@ -23,6 +23,7 @@ public class AuthService(Database db)
             Role = Role.Supervisor,
             IsActive = true
         }, createdBy: null);
+        uow.Audit.Write(null, "Signup", $"New account registered: {username}");
         uow.Commit();
     }
 
@@ -136,6 +137,7 @@ public class UserService(Database db, Session session)
         using var uow = db.Begin();
         Rule.Found(uow.Users.Get(userId), "The user");
         uow.Users.SetPassword(userId, AuthService.Hash(password));
+        uow.Audit.Write(session.UserId, "Password reset", $"Password reset for user ID {userId}");
         uow.Commit();
     }
 }
