@@ -31,6 +31,7 @@ partial class UsersScreen
         btnAdd = new Button();
         btnEdit = new Button();
         btnUnlock = new Button();
+        btnResetPassword = new Button();
         ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
         pnlTop.SuspendLayout();
         pnlTools.SuspendLayout();
@@ -77,6 +78,7 @@ partial class UsersScreen
         pnlTools.Controls.Add(btnAdd);
         pnlTools.Controls.Add(btnEdit);
         pnlTools.Controls.Add(btnUnlock);
+        pnlTools.Controls.Add(btnResetPassword);
         pnlTools.Dock = DockStyle.Bottom;
         pnlTools.Name = "pnlTools";
         pnlTools.Padding = new Padding(16, 2, 16, 2);
@@ -134,6 +136,20 @@ partial class UsersScreen
         btnUnlock.UseVisualStyleBackColor = false;
         btnUnlock.Click += btnUnlock_Click;
         // 
+        // btnResetPassword
+        // 
+        btnResetPassword.FlatAppearance.BorderColor = Color.FromArgb(200, 208, 212);
+        btnResetPassword.BackColor = Color.White;
+        btnResetPassword.FlatStyle = FlatStyle.Flat;
+        btnResetPassword.ForeColor = Color.FromArgb(38, 50, 56);
+        btnResetPassword.Margin = new Padding(4, 3, 4, 3);
+        btnResetPassword.Name = "btnResetPassword";
+        btnResetPassword.Size = new Size(120, 32);
+        btnResetPassword.TabIndex = 7;
+        btnResetPassword.Text = "Reset password";
+        btnResetPassword.UseVisualStyleBackColor = false;
+        btnResetPassword.Click += btnResetPassword_Click;
+        // 
         // UsersScreen
         // 
         AutoScaleDimensions = new SizeF(96F, 96F);
@@ -162,4 +178,5 @@ partial class UsersScreen
     private Button btnAdd;
     private Button btnEdit;
     private Button btnUnlock;
+    private Button btnResetPassword;
 }

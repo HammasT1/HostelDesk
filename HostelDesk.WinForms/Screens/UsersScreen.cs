@@ -28,6 +28,13 @@ public partial class UsersScreen : UserControl, IScreen
         Ui.Info("The account is unlocked.");
     }
 
+    private void btnResetPassword_Click(object? sender, EventArgs e)
+    {
+        if (Ui.Selected<int>(grid, "UserId") is not { } id) return;
+        using var form = new PasswordResetForm(_app, id);
+        if (form.ShowDialog(this) == DialogResult.OK) Ui.Info("The password was reset and the account was unlocked.");
+    }
+
     private void Show(Func<Form> create) => Ui.Try(() =>
     {
         using var form = create();

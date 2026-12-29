@@ -128,4 +128,14 @@ public class UserService(Database db, Session session)
         uow.Users.SetLoginState(userId, 0, null);
         uow.Commit();
     }
+
+    public void ResetPassword(int userId, string password)
+    {
+        session.Require(Role.Admin);
+        AuthService.CheckStrength(password);
+        using var uow = db.Begin();
+        Rule.Found(uow.Users.Get(userId), "The user");
+        uow.Users.SetPassword(userId, AuthService.Hash(password));
+        uow.Commit();
+    }
 }
