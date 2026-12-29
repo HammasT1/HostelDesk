@@ -19,7 +19,11 @@ public partial class DashboardScreen : UserControl, IScreen
     {
         var f = _app.Reports.Dashboard();
         lblOccupancy.Text = $"{f.Occupied} of {f.Beds}";
-        lblOccupancyNote.Text = $"{f.Beds - f.Occupied} beds free";
+        var occupancyRate = f.Beds == 0 ? 0 : (decimal)f.Occupied / f.Beds;
+        lblOccupancyNote.Text = $"{f.Beds - f.Occupied} beds free ({occupancyRate:P0} occupied)";
+        lblOccupancyNote.ForeColor = occupancyRate >= .9m
+            ? Color.FromArgb(198, 40, 40)
+            : Color.FromArgb(96, 110, 118);
         lblDues.Text = $"Rs {f.TotalDues ?? 0:N0}";
         lblDuesNote.Text = "Unpaid by all payers";
         lblApprovals.Text = $"{f.PendingApprovals ?? f.MyPending}";
