@@ -123,4 +123,36 @@ public class MessGateAndLoginTests : TestBase
         auth.ChangePassword(session, Password, "NewPass123");
         auth.Login(user.Username, "NewPass123");
     }
+
+    [TestMethod]
+    public void Public_Signup_Creates_A_Supervisor_Account()
+    {
+        var username = $"signup{Guid.NewGuid():N}"[..20];
+        var auth = new AuthService(Db);
+
+        auth.Register(username, "New Supervisor", "Signup@123");
+
+        var session = auth.Login(username, "Signup@123");
+        Assert.AreEqual(username, session.Username);
+        Assert.AreEqual("New Supervisor", session.FullName);
+        Assert.AreEqual(Role.Supervisor, session.Role);
+    }
+
+    [TestMethod]
+    public void Public_Signup_Rejects_Duplicate_Usernames()
+    {
+        var username = $"duplicate{Guid.NewGuid():N}"[..20];
+        var auth = new AuthService(Db);
+        auth.Register(username, "First User", "Signup@123");
+
+        StringAssert.Contains(Refused(() => auth.Register(username, "Second User", "Signup@123")), "already taken");
+    }
+
+    [TestMethod]
+    public void Public_Signup_Rejects_Weak_Passwords()
+    {
+        var auth = new AuthService(Db);
+
+        StringAssert.Contains(Refused(() => auth.Register($"weak{Guid.NewGuid():N}"[..20], "Weak User", "short")), "at least 8 characters");
+    }
 }
