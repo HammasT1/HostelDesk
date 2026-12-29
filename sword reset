@@ -1,0 +1,274 @@
+[1mdiff --git a/HostelDesk.Business/Services/AuthService.cs b/HostelDesk.Business/Services/AuthService.cs[m
+[1mindex 977a5e4..a8fa28c 100644[m
+[1m--- a/HostelDesk.Business/Services/AuthService.cs[m
+[1m+++ b/HostelDesk.Business/Services/AuthService.cs[m
+[36m@@ -128,4 +128,14 @@[m [mpublic class UserService(Database db, Session session)[m
+         uow.Users.SetLoginState(userId, 0, null);[m
+         uow.Commit();[m
+     }[m
+[32m+[m
+[32m+[m[32m    public void ResetPassword(int userId, string password)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        session.Require(Role.Admin);[m
+[32m+[m[32m        AuthService.CheckStrength(password);[m
+[32m+[m[32m        using var uow = db.Begin();[m
+[32m+[m[32m        Rule.Found(uow.Users.Get(userId), "The user");[m
+[32m+[m[32m        uow.Users.SetPassword(userId, AuthService.Hash(password));[m
+[32m+[m[32m        uow.Commit();[m
+[32m+[m[32m    }[m
+ }[m
+[1mdiff --git a/HostelDesk.WinForms/Forms/LoginForm.Designer.cs b/HostelDesk.WinForms/Forms/LoginForm.Designer.cs[m
+[1mindex 85f921a..4dc9236 100644[m
+[1m--- a/HostelDesk.WinForms/Forms/LoginForm.Designer.cs[m
+[1m+++ b/HostelDesk.WinForms/Forms/LoginForm.Designer.cs[m
+[36m@@ -31,7 +31,6 @@[m [mpartial class LoginForm[m
+         txtUsername = new TextBox();[m
+         lblPassword = new Label();[m
+         txtPassword = new TextBox();[m
+[31m-        chkShowPassword = new CheckBox();[m
+         lblError = new Label();[m
+         btnLogin = new Button();[m
+         btnSignup = new Button();[m
+[36m@@ -110,7 +109,7 @@[m [mpartial class LoginForm[m
+         // [m
+         lblError.AutoSize = false;[m
+         lblError.ForeColor = Color.FromArgb(198, 40, 40);[m
+[31m-        lblError.Location = new Point(264, 228);[m
+[32m+[m[32m        lblError.Location = new Point(264, 204);[m
+         lblError.Name = "lblError";[m
+         lblError.Size = new Size(274, 42);[m
+         lblError.Text = "";[m
+[36m@@ -121,7 +120,7 @@[m [mpartial class LoginForm[m
+         btnLogin.BackColor = Color.FromArgb(0, 121, 107);[m
+         btnLogin.FlatStyle = FlatStyle.Flat;[m
+         btnLogin.ForeColor = Color.White;[m
+[31m-        btnLogin.Location = new Point(266, 278);[m
+[32m+[m[32m        btnLogin.Location = new Point(266, 254);[m
+         btnLogin.Name = "btnLogin";[m
+         btnLogin.Size = new Size(120, 32);[m
+         btnLogin.TabIndex = 3;[m
+[36m@@ -135,7 +134,7 @@[m [mpartial class LoginForm[m
+         btnSignup.BackColor = Color.White;[m
+         btnSignup.FlatStyle = FlatStyle.Flat;[m
+         btnSignup.ForeColor = Color.FromArgb(0, 121, 107);[m
+[31m-        btnSignup.Location = new Point(266, 318);[m
+[32m+[m[32m        btnSignup.Location = new Point(266, 294);[m
+         btnSignup.Name = "btnSignup";[m
+         btnSignup.Size = new Size(120, 32);[m
+         btnSignup.TabIndex = 4;[m
+[36m@@ -150,7 +149,7 @@[m [mpartial class LoginForm[m
+         btnExit.DialogResult = DialogResult.Cancel;[m
+         btnExit.FlatStyle = FlatStyle.Flat;[m
+         btnExit.ForeColor = Color.FromArgb(38, 50, 56);[m
+[31m-        btnExit.Location = new Point(396, 318);[m
+[32m+[m[32m        btnExit.Location = new Point(396, 294);[m
+         btnExit.Name = "btnExit";[m
+         btnExit.Size = new Size(90, 32);[m
+         btnExit.TabIndex = 5;[m
+[36m@@ -168,7 +167,6 @@[m [mpartial class LoginForm[m
+         Controls.Add(txtUsername);[m
+         Controls.Add(lblPassword);[m
+         Controls.Add(txtPassword);[m
+[31m-        Controls.Add(chkShowPassword);[m
+         Controls.Add(lblError);[m
+         Controls.Add(btnLogin);[m
+         Controls.Add(btnSignup);[m
+[36m@@ -197,7 +195,6 @@[m [mpartial class LoginForm[m
+     private TextBox txtUsername;[m
+     private Label lblPassword;[m
+     private TextBox txtPassword;[m
+[31m-    private CheckBox chkShowPassword;[m
+     private Label lblError;[m
+     private Button btnLogin;[m
+     private Button btnSignup;[m
+[1mdiff --git a/HostelDesk.WinForms/Forms/LoginForm.cs b/HostelDesk.WinForms/Forms/LoginForm.cs[m
+[1mindex cb52833..567ac8c 100644[m
+[1m--- a/HostelDesk.WinForms/Forms/LoginForm.cs[m
+[1m+++ b/HostelDesk.WinForms/Forms/LoginForm.cs[m
+[36m@@ -45,6 +45,4 @@[m [mpublic partial class LoginForm : Form[m
+             txtUsername.Text = signup.Username;[m
+     }[m
+ [m
+[31m-    private void chkShowPassword_CheckedChanged(object? sender, EventArgs e) =>[m
+[31m-        txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;[m
+ }[m
+[1mdiff --git a/HostelDesk.WinForms/Forms/PasswordResetForm.cs b/HostelDesk.WinForms/Forms/PasswordResetForm.cs[m
+[1mnew file mode 100644[m
+[1mindex 0000000..5856851[m
+[1m--- /dev/null[m
+[1m+++ b/HostelDesk.WinForms/Forms/PasswordResetForm.cs[m
+[36m@@ -0,0 +1,60 @@[m
+[32m+[m[32mnamespace HostelDesk.WinForms;[m
+[32m+[m
+[32m+[m[32mpublic sealed class PasswordResetForm : Form[m
+[32m+[m[32m{[m
+[32m+[m[32m    private readonly AppServices _app;[m
+[32m+[m[32m    private readonly int _userId;[m
+[32m+[m[32m    private readonly TextBox _password = new() { MaxLength = 72, UseSystemPasswordChar = true };[m
+[32m+[m[32m    private readonly TextBox _confirm = new() { MaxLength = 72, UseSystemPasswordChar = true };[m
+[32m+[m[32m    private readonly Label _error = new() { AutoSize = false, ForeColor = Color.FromArgb(198, 40, 40) };[m
+[32m+[m
+[32m+[m[32m    public PasswordResetForm(AppServices app, int userId)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        _app = app;[m
+[32m+[m[32m        _userId = userId;[m
+[32m+[m[32m        Text = "Reset password";[m
+[32m+[m[32m        StartPosition = FormStartPosition.CenterParent;[m
+[32m+[m[32m        FormBorderStyle = FormBorderStyle.FixedDialog;[m
+[32m+[m[32m        MaximizeBox = false;[m
+[32m+[m[32m        MinimizeBox = false;[m
+[32m+[m[32m        ClientSize = new Size(430, 220);[m
+[32m+[m[32m        BackColor = Color.White;[m
+[32m+[m
+[32m+[m[32m        Controls.Add(new Label { Text = "Reset password", AutoSize = true, Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold), Location = new Point(24, 20) });[m
+[32m+[m[32m        AddField("New password", _password, 66);[m
+[32m+[m[32m        AddField("Confirm password", _confirm, 108);[m
+[32m+[m[32m        _error.Location = new Point(150, 146);[m
+[32m+[m[32m        _error.Size = new Size(250, 32);[m
+[32m+[m[32m        Controls.Add(_error);[m
+[32m+[m
+[32m+[m[32m        var save = new Button { Text = "Reset", Location = new Point(240, 180), Size = new Size(75, 32) };[m
+[32m+[m[32m        save.BackColor = Color.FromArgb(0, 121, 107);[m
+[32m+[m[32m        save.ForeColor = Color.White;[m
+[32m+[m[32m        save.FlatStyle = FlatStyle.Flat;[m
+[32m+[m[32m        save.Click += Save_Click;[m
+[32m+[m[32m        var cancel = new Button { Text = "Cancel", Location = new Point(325, 180), Size = new Size(75, 32), DialogResult = DialogResult.Cancel };[m
+[32m+[m[32m        Controls.AddRange([save, cancel]);[m
+[32m+[m[32m        AcceptButton = save;[m
+[32m+[m[32m        CancelButton = cancel;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    private void AddField(string label, TextBox box, int top)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        Controls.Add(new Label { Text = label, AutoSize = true, Location = new Point(24, top + 5) });[m
+[32m+[m[32m        box.Location = new Point(150, top);[m
+[32m+[m[32m        box.Size = new Size(250, 27);[m
+[32m+[m[32m        Controls.Add(box);[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    private void Save_Click(object? sender, EventArgs e)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        _error.Text = "";[m
+[32m+[m[32m        if (_password.Text != _confirm.Text)[m
+[32m+[m[32m        {[m
+[32m+[m[32m            _error.Text = "Passwords do not match.";[m
+[32m+[m[32m            return;[m
+[32m+[m[32m        }[m
+[32m+[m[32m        if (Ui.Try(() => _app.Users.ResetPassword(_userId, _password.Text)))[m
+[32m+[m[32m            DialogResult = DialogResult.OK;[m
+[32m+[m[32m    }[m
+[32m+[m[32m}[m
+[1mdiff --git a/HostelDesk.WinForms/Forms/SignupForm.cs b/HostelDesk.WinForms/Forms/SignupForm.cs[m
+[1mindex b09180b..253665b 100644[m
+[1m--- a/HostelDesk.WinForms/Forms/SignupForm.cs[m
+[1m+++ b/HostelDesk.WinForms/Forms/SignupForm.cs[m
+[36m@@ -7,7 +7,6 @@[m [mpublic sealed class SignupForm : Form[m
+     private readonly TextBox _txtFullName = new() { MaxLength = 100 };[m
+     private readonly TextBox _txtPassword = new() { MaxLength = 72, UseSystemPasswordChar = true };[m
+     private readonly TextBox _txtConfirm = new() { MaxLength = 72, UseSystemPasswordChar = true };[m
+[31m-    private readonly CheckBox _chkShowPassword = new() { Text = "Show passwords", AutoSize = true };[m
+     private readonly Label _lblError = new() { AutoSize = false, ForeColor = Color.FromArgb(198, 40, 40) };[m
+ [m
+     public string Username => _txtUsername.Text.Trim();[m
+[36m@@ -20,7 +19,7 @@[m [mpublic sealed class SignupForm : Form[m
+         FormBorderStyle = FormBorderStyle.FixedDialog;[m
+         MaximizeBox = false;[m
+         MinimizeBox = false;[m
+[31m-        ClientSize = new Size(460, 320);[m
+[32m+[m[32m        ClientSize = new Size(460, 300);[m
+         BackColor = Color.White;[m
+ [m
+         var title = new Label { Text = "Create account", AutoSize = true, Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold), Location = new Point(24, 20) };[m
+[36m@@ -28,23 +27,17 @@[m [mpublic sealed class SignupForm : Form[m
+         AddField("Full name", _txtFullName, 108);[m
+         AddField("Password", _txtPassword, 150);[m
+         AddField("Confirm password", _txtConfirm, 192);[m
+[31m-        _lblError.Location = new Point(160, 244);[m
+[32m+[m[32m        _lblError.Location = new Point(160, 226);[m
+         _lblError.Size = new Size(270, 34);[m
+[31m-        _chkShowPassword.Location = new Point(160, 226);[m
+[31m-        _chkShowPassword.CheckedChanged += (_, _) =>[m
+[31m-        {[m
+[31m-            _txtPassword.UseSystemPasswordChar = !_chkShowPassword.Checked;[m
+[31m-            _txtConfirm.UseSystemPasswordChar = !_chkShowPassword.Checked;[m
+[31m-        };[m
+ [m
+[31m-        var save = new Button { Text = "Sign up", Location = new Point(250, 278), Size = new Size(90, 32), DialogResult = DialogResult.None };[m
+[32m+[m[32m        var save = new Button { Text = "Sign up", Location = new Point(250, 260), Size = new Size(90, 32), DialogResult = DialogResult.None };[m
+         save.BackColor = Color.FromArgb(0, 121, 107);[m
+         save.ForeColor = Color.White;[m
+         save.FlatStyle = FlatStyle.Flat;[m
+         save.Click += Save_Click;[m
+[31m-        var cancel = new Button { Text = "Cancel", Location = new Point(350, 278), Size = new Size(80, 32), DialogResult = DialogResult.Cancel };[m
+[32m+[m[32m        var cancel = new Button { Text = "Cancel", Location = new Point(350, 260), Size = new Size(80, 32), DialogResult = DialogResult.Cancel };[m
+ [m
+[31m-        Controls.AddRange([title, _chkShowPassword, _lblError, save, cancel]);[m
+[32m+[m[32m        Controls.AddRange([title, _lblError, save, cancel]);[m
+         AcceptButton = save;[m
+         CancelButton = cancel;[m
+     }[m
+[1mdiff --git a/HostelDesk.WinForms/Screens/UsersScreen.Designer.cs b/HostelDesk.WinForms/Screens/UsersScreen.Designer.cs[m
+[1mindex d2844a9..83413dc 100644[m
+[1m--- a/HostelDesk.WinForms/Screens/UsersScreen.Designer.cs[m
+[1m+++ b/HostelDesk.WinForms/Screens/UsersScreen.Designer.cs[m
+[36m@@ -31,6 +31,7 @@[m [mpartial class UsersScreen[m
+         btnAdd = new Button();[m
+         btnEdit = new Button();[m
+         btnUnlock = new Button();[m
+[32m+[m[32m        btnResetPassword = new Button();[m
+         ((System.ComponentModel.ISupportInitialize)grid).BeginInit();[m
+         pnlTop.SuspendLayout();[m
+         pnlTools.SuspendLayout();[m
+[36m@@ -77,6 +78,7 @@[m [mpartial class UsersScreen[m
+         pnlTools.Controls.Add(btnAdd);[m
+         pnlTools.Controls.Add(btnEdit);[m
+         pnlTools.Controls.Add(btnUnlock);[m
+[32m+[m[32m        pnlTools.Controls.Add(btnResetPassword);[m
+         pnlTools.Dock = DockStyle.Bottom;[m
+         pnlTools.Name = "pnlTools";[m
+         pnlTools.Padding = new Padding(16, 2, 16, 2);[m
+[36m@@ -134,6 +136,20 @@[m [mpartial class UsersScreen[m
+         btnUnlock.UseVisualStyleBackColor = false;[m
+         btnUnlock.Click += btnUnlock_Click;[m
+         // [m
+[32m+[m[32m        // btnResetPassword[m
+[32m+[m[32m        //[m[41m [m
+[32m+[m[32m        btnResetPassword.FlatAppearance.BorderColor = Color.FromArgb(200, 208, 212);[m
+[32m+[m[32m        btnResetPassword.BackColor = Color.White;[m
+[32m+[m[32m        btnResetPassword.FlatStyle = FlatStyle.Flat;[m
+[32m+[m[32m        btnResetPassword.ForeColor = Color.FromArgb(38, 50, 56);[m
+[32m+[m[32m        btnResetPassword.Margin = new Padding(4, 3, 4, 3);[m
+[32m+[m[32m        btnResetPassword.Name = "btnResetPassword";[m
+[32m+[m[32m        btnResetPassword.Size = new Size(120, 32);[m
+[32m+[m[32m        btnResetPassword.TabIndex = 7;[m
+[32m+[m[32m        btnResetPassword.Text = "Reset password";[m
+[32m+[m[32m        btnResetPassword.UseVisualStyleBackColor = false;[m
+[32m+[m[32m        btnResetPassword.Click += btnResetPassword_Click;[m
+[32m+[m[32m        //[m[41m [m
+         // UsersScreen[m
+         // [m
+         AutoScaleDimensions = new SizeF(96F, 96F);[m
+[36m@@ -162,4 +178,5 @@[m [mpartial class UsersScreen[m
+     private Button btnAdd;[m
+     private Button btnEdit;[m
+     private Button btnUnlock;[m
+[32m+[m[32m    private Button btnResetPassword;[m
+ }[m
+[1mdiff --git a/HostelDesk.WinForms/Screens/UsersScreen.cs b/HostelDesk.WinForms/Screens/UsersScreen.cs[m
+[1mindex f266707..06cb711 100644[m
+[1m--- a/HostelDesk.WinForms/Screens/UsersScreen.cs[m
+[1m+++ b/HostelDesk.WinForms/Screens/UsersScreen.cs[m
+[36m@@ -28,6 +28,13 @@[m [mpublic partial class UsersScreen : UserControl, IScreen[m
+         Ui.Info("The account is unlocked.");[m
+     }[m
+ [m
+[32m+[m[32m    private void btnResetPassword_Click(object? sender, EventArgs e)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        if (Ui.Selected<int>(grid, "UserId") is not { } id) return;[m
+[32m+[m[32m        using var form = new PasswordResetForm(_app, id);[m
+[32m+[m[32m        if (form.ShowDialog(this) == DialogResult.OK) Ui.Info("The password was reset and the account was unlocked.");[m
+[32m+[m[32m    }[m
+[32m+[m
+     private void Show(Func<Form> create) => Ui.Try(() =>[m
+     {[m
+         using var form = create();[m
