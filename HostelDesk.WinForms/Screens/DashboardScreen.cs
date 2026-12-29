@@ -1,0 +1,39 @@
+namespace HostelDesk.WinForms;
+
+public partial class DashboardScreen : UserControl, IScreen
+{
+    private readonly AppServices _app;
+
+    public DashboardScreen(AppServices app)
+    {
+        InitializeComponent();
+        _app = app;
+        var checker = app.Session.Is(Role.Warden, Role.Admin);
+        lblApprovalsCaption.Text = checker ? "Waiting for my decision" : "My pending requests";
+        crdDues.Visible = app.Session.Is(Role.Admin, Role.Warden, Role.Accountant);
+        crdOutside.Visible = !app.Session.Is(Role.Accountant);
+        if (!crdDues.Visible) pnlCards.ColumnStyles[1] = new ColumnStyle(SizeType.Absolute, 0);
+    }
+
+    public void Reload()
+    {
+        var f = _app.Reports.Dashboard();
+        lblOccupancy.Text = $"{f.Occupied} of {f.Beds}";
+        lblOccupancyNote.Text = $"{f.Beds - f.Occupied} beds free";
+        lblDues.Text = $"Rs {f.TotalDues ?? 0:N0}";
+        lblDuesNote.Text = "Unpaid by all payers";
+        lblApprovals.Text = $"{f.PendingApprovals ?? f.MyPending}";
+        lblOutside.Text = $"{f.Outside ?? 0}";
+        lblOutsideNote.Text = f.Overdue > 0 ? $"{f.Overdue} overdue" : "Nobody is overdue";
+        lblOutsideNote.ForeColor = f.Overdue > 0 ? Color.FromArgb(198, 40, 40) : lblDuesNote.ForeColor;
+        Ui.Fill(grid, _app.Approvals.MyRequests());
+    }
+
+    private void btnRefresh_Click(object? sender, EventArgs e) => Ui.Try(Reload);
+
+    private void btnCancelRequest_Click(object? sender, EventArgs e)
+    {
+        if (Ui.Selected<int>(grid, "ActionId") is not { } id) return;
+        if (Ui.Confirm("Cancel this request? You can submit a new one afterwards.") && Ui.Try(() => _app.Approvals.Cancel(id))) Ui.Try(Reload);
+    }
+}

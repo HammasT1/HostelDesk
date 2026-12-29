@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HostelDesk.WinForms", "HostelDesk.WinForms\HostelDesk.WinForms.csproj", "{1B291029-AD07-5408-885E-3B55190E3853}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HostelDesk.Business", "HostelDesk.Business\HostelDesk.Business.csproj", "{DF4167B1-69C9-554F-9124-FEB4D09184CD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HostelDesk.Data", "HostelDesk.Data\HostelDesk.Data.csproj", "{F6506199-1F54-5A4C-A885-68D14E6C9965}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HostelDesk.Tests", "HostelDesk.Tests\HostelDesk.Tests.csproj", "{D43F7661-911D-5FAC-AC86-3754358BA372}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Database", "Database", "{DF1142D6-0E08-58E9-B3DC-AD7E205BF452}"
+	ProjectSection(SolutionItems) = preProject
+		Database\01_Schema.sql = Database\01_Schema.sql
+		Database\02_SampleData.sql = Database\02_SampleData.sql
+		Database\HostelDesk_Full.sql = Database\HostelDesk_Full.sql
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1B291029-AD07-5408-885E-3B55190E3853}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B291029-AD07-5408-885E-3B55190E3853}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B291029-AD07-5408-885E-3B55190E3853}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B291029-AD07-5408-885E-3B55190E3853}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF4167B1-69C9-554F-9124-FEB4D09184CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF4167B1-69C9-554F-9124-FEB4D09184CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF4167B1-69C9-554F-9124-FEB4D09184CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF4167B1-69C9-554F-9124-FEB4D09184CD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F6506199-1F54-5A4C-A885-68D14E6C9965}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6506199-1F54-5A4C-A885-68D14E6C9965}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6506199-1F54-5A4C-A885-68D14E6C9965}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6506199-1F54-5A4C-A885-68D14E6C9965}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D43F7661-911D-5FAC-AC86-3754358BA372}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D43F7661-911D-5FAC-AC86-3754358BA372}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D43F7661-911D-5FAC-AC86-3754358BA372}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D43F7661-911D-5FAC-AC86-3754358BA372}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

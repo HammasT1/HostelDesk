@@ -1,0 +1,71 @@
+# HostelDesk
+
+Hostel Room, Mess Billing and Gate-Pass Management System.
+C# 12, .NET 8, Windows Forms, SQL Server. Visual Programming semester project, UET Taxila.
+
+## Run it
+
+1. You need **Visual Studio 2022 or newer** (not VS Code) with the **.NET desktop development** workload.
+2. In Visual Studio Installer > Modify > Individual components, tick **SQL Server Express LocalDB** and the **.NET 8.0 Runtime**.
+3. Extract the ZIP to a short path such as `C:\Projects\HostelDesk`. Do not run it from inside the ZIP.
+4. Open `HostelDesk.sln`. The first build downloads the NuGet packages, so stay online for it.
+5. Check that `HostelDesk.WinForms` is the startup project (right-click > Set as Startup Project) and press **F5**.
+
+The first start creates the `HostelDesk` database with sample data.
+
+| Username | Role | Password (all accounts) |
+|---|---|---|
+| admin | Admin | Hostel@123 |
+| warden | Warden | Hostel@123 |
+| warden2 | Warden | Hostel@123 |
+| supervisor | Hostel Supervisor | Hostel@123 |
+| accountant | Accountant | Hostel@123 |
+| guard | Gate Guard | Hostel@123 |
+
+### If something goes wrong
+
+- **"HostelDesk could not open its database"**: LocalDB is missing (step 2). To use SQL Server Express instead, change `ConnectionString` in `HostelDesk.WinForms/appsettings.json` to `Server=.\\SQLEXPRESS;Database=HostelDesk;Integrated Security=true;TrustServerCertificate=true`.
+- **Packages cannot be found**: Tools > NuGet Package Manager > Package Sources must contain `https://api.nuget.org/v3/index.json`. Then right-click the solution > Restore NuGet Packages.
+- **Start again with fresh sample data**: close the program, open View > SQL Server Object Explorer > (localdb)\MSSQLLocalDB > Databases, delete `HostelDesk` (tick "Close existing connections"), and press F5.
+
+## Demonstration (about 10 minutes)
+
+1. **Self-approval is blocked.** Log in as `warden`, open Approval centre and select the request for Rayyan Malik. This warden made it, so Approve is disabled. Log in as `warden2` and approve it.
+2. **Nothing changes before approval.** As `supervisor`, transfer a student to another room. The student stays in the old room. Approve it as `warden`, then look at the room history.
+3. **Pro-rata split.** As `accountant`, open Bills > Split room bill, choose B-12, November 2026 and Rs 6,000, and press Preview split: 2,400, 2,400 and 1,200, as in the proposal. This bill is already saved, so for a new one choose another room.
+4. **Partial payment.** Payments > Record payment, student Bilal Ahmed, Rs 1,000. He still owes Rs 400 of 1,400. Pay another Rs 700: the bill is settled and Rs 300 becomes advance credit.
+5. **Mess bills.** Mess billing > November 2026 > Generate mess bills. Run it again: nobody is billed twice. Bilal's credit is already used on his new bill.
+6. **Late return.** As `guard`, log the return of Taha Siddiqui, who is overdue. A fine request goes to the Warden.
+7. **Reports.** As `accountant`, show a student statement and export it to PDF.
+
+## Guide for each role
+
+- **Hostel Supervisor**: Students and Rooms for records and room requests. Meal attendance every day. Mess-off before a student goes home. Gate-passes and Fines. Rejected requests and the Warden's remarks are on the Dashboard.
+- **Warden**: Approval centre for room, overnight pass, fine and discount requests. A rejection needs remarks.
+- **Accountant**: Bills for rent and electricity, Mess billing for mess bills and rates, Payments for receipts, reversals and refunds.
+- **Admin**: User accounts, Backup and restore, and the approval of reversals, refunds and meal rates.
+- **Gate Guard**: Gate. The upper list may leave, the lower list is outside.
+
+## How the code is organised
+
+| Project | Layer | Start reading here |
+|---|---|---|
+| HostelDesk.WinForms | Forms, no business rules | `Program.cs`, `Forms/MainForm.cs` |
+| HostelDesk.Business | Services and rules | `Services/ApprovalService.cs` (Twist A), `LedgerEngine.cs` and `SplitCalculator.cs` (Twist C) |
+| HostelDesk.Data | Repositories, the only SQL | `DbSession.cs`, `Repositories/` |
+| HostelDesk.Tests | 37 MSTest tests | Test > Run All Tests |
+
+The tests create their own database, `HostelDesk_Test`, and delete it at the end.
+
+**How an approval works.** A form calls a service. The service calls `ApprovalService.Submit`, which saves the request as JSON in `PendingActions`. `ApprovalService.Approve` checks the role and that checker and maker are different, checks the request again, applies it, and writes the status and history, all in one transaction. Each kind of request is one small class in `ActionHandlers.cs`.
+
+**How a payment works.** `LedgerEngine.RecordPayment` stores the full amount as unapplied. `Settle` then uses it on the oldest open shares. What is left is the advance credit. The next bill calls `Settle` again, so credit is used automatically.
+
+## Where the SRS left a choice
+
+- A **payer** is always linked to a student: the student, the guardian, or the sponsor of that student. A sponsor of two students therefore has one account per student.
+- **Rent** is per bed. For part of a month, or after a transfer, it is charged by days stayed.
+- **Fines** get their bill automatically on approval, so the accountant cannot create one by hand. That would go around the Warden.
+- A **late-return fine** is Rs 100 per started hour, at most Rs 1,000. Change it in `appsettings.json`.
+- When a late return is logged, the **guard is the maker** of the fine request.
+- `InvoiceShares.Discount`, `Payments.Kind` and `Payments.Unapplied` are extra columns, so shares still add up to the bill total and payments are never edited.
