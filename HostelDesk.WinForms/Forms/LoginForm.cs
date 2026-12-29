@@ -44,4 +44,7 @@ public partial class LoginForm : Form
         if (signup.ShowDialog(this) == DialogResult.OK)
             txtUsername.Text = signup.Username;
     }
+
+    private void chkShowPassword_CheckedChanged(object? sender, EventArgs e) =>
+        txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
 }

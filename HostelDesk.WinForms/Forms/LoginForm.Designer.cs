@@ -31,6 +31,7 @@ partial class LoginForm
         txtUsername = new TextBox();
         lblPassword = new Label();
         txtPassword = new TextBox();
+        chkShowPassword = new CheckBox();
         lblError = new Label();
         btnLogin = new Button();
         btnSignup = new Button();
@@ -109,7 +110,7 @@ partial class LoginForm
         // 
         lblError.AutoSize = false;
         lblError.ForeColor = Color.FromArgb(198, 40, 40);
-        lblError.Location = new Point(264, 204);
+        lblError.Location = new Point(264, 228);
         lblError.Name = "lblError";
         lblError.Size = new Size(274, 42);
         lblError.Text = "";
@@ -120,7 +121,7 @@ partial class LoginForm
         btnLogin.BackColor = Color.FromArgb(0, 121, 107);
         btnLogin.FlatStyle = FlatStyle.Flat;
         btnLogin.ForeColor = Color.White;
-        btnLogin.Location = new Point(266, 254);
+        btnLogin.Location = new Point(266, 278);
         btnLogin.Name = "btnLogin";
         btnLogin.Size = new Size(120, 32);
         btnLogin.TabIndex = 3;
@@ -134,7 +135,7 @@ partial class LoginForm
         btnSignup.BackColor = Color.White;
         btnSignup.FlatStyle = FlatStyle.Flat;
         btnSignup.ForeColor = Color.FromArgb(0, 121, 107);
-        btnSignup.Location = new Point(266, 294);
+        btnSignup.Location = new Point(266, 318);
         btnSignup.Name = "btnSignup";
         btnSignup.Size = new Size(120, 32);
         btnSignup.TabIndex = 4;
@@ -149,7 +150,7 @@ partial class LoginForm
         btnExit.DialogResult = DialogResult.Cancel;
         btnExit.FlatStyle = FlatStyle.Flat;
         btnExit.ForeColor = Color.FromArgb(38, 50, 56);
-        btnExit.Location = new Point(396, 294);
+        btnExit.Location = new Point(396, 318);
         btnExit.Name = "btnExit";
         btnExit.Size = new Size(90, 32);
         btnExit.TabIndex = 5;
@@ -167,6 +168,7 @@ partial class LoginForm
         Controls.Add(txtUsername);
         Controls.Add(lblPassword);
         Controls.Add(txtPassword);
+        Controls.Add(chkShowPassword);
         Controls.Add(lblError);
         Controls.Add(btnLogin);
         Controls.Add(btnSignup);
@@ -195,6 +197,7 @@ partial class LoginForm
     private TextBox txtUsername;
     private Label lblPassword;
     private TextBox txtPassword;
+    private CheckBox chkShowPassword;
     private Label lblError;
     private Button btnLogin;
     private Button btnSignup;
