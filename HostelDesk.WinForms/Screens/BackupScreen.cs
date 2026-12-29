@@ -17,6 +17,7 @@ public partial class BackupScreen : UserControl, IScreen
     private void btnBackup_Click(object? sender, EventArgs e)
     {
         if (!Ui.Save(this, $"HostelDesk {DateTime.Now:yyyy-MM-dd HHmm}.bak", "Database backup|*.bak", out var path)) return;
+        if (!Ui.Confirm($"Create a complete backup of the current database at:\n\n{path}\n\nContinue?")) return;
         if (Ui.Try(() => _app.Backups.Backup(path))) Ui.Info("The backup was saved to\n" + path);
     }
 
@@ -24,7 +25,13 @@ public partial class BackupScreen : UserControl, IScreen
     {
         using var dialog = new OpenFileDialog { Filter = "Database backup|*.bak" };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
-        if (!Ui.Confirm("Everything recorded since this backup will be lost, and all other users must be logged out.\n\nRestore it now?")) return;
+        if (!File.Exists(dialog.FileName) || !string.Equals(Path.GetExtension(dialog.FileName), ".bak", StringComparison.OrdinalIgnoreCase))
+        {
+            Ui.Info("Select a valid .bak database backup file.");
+            return;
+        }
+        if (!Ui.Confirm($"Restore this backup?\n\n{dialog.FileName}\n\nEverything recorded since this backup will be lost, and all other users must be logged out.")) return;
+        if (!Ui.Confirm("Final confirmation: replace the current database with this backup?")) return;
         if (!Ui.Try(() => _app.Backups.Restore(dialog.FileName))) return;
         Ui.Info("The database was restored. HostelDesk will now restart.");
         Application.Restart();
