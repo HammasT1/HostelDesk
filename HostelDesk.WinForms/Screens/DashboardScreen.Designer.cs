@@ -44,6 +44,7 @@ partial class DashboardScreen
         lblOutsideNote = new Label();
         pnlTop = new Panel();
         lblTitle = new Label();
+        lblSubtitle = new Label();
         pnlTools = new FlowLayoutPanel();
         btnRefresh = new Button();
         btnCancelRequest = new Button();
@@ -251,6 +252,7 @@ partial class DashboardScreen
         // pnlTop
         // 
         pnlTop.Controls.Add(lblTitle);
+        pnlTop.Controls.Add(lblSubtitle);
         pnlTop.Controls.Add(pnlTools);
         pnlTop.BackColor = Color.White;
         pnlTop.Dock = DockStyle.Top;
@@ -266,6 +268,14 @@ partial class DashboardScreen
         lblTitle.Location = new Point(20, 12);
         lblTitle.Name = "lblTitle";
         lblTitle.Text = "Dashboard";
+        // 
+        // lblSubtitle
+        // 
+        lblSubtitle.AutoSize = true;
+        lblSubtitle.ForeColor = Color.FromArgb(96, 110, 118);
+        lblSubtitle.Location = new Point(22, 42);
+        lblSubtitle.Name = "lblSubtitle";
+        lblSubtitle.Text = "Your hostel overview";
         // 
         // pnlTools
         // 
@@ -313,7 +323,7 @@ partial class DashboardScreen
         Controls.Add(lblMine);
         Controls.Add(pnlCards);
         Controls.Add(pnlTop);
-        BackColor = Color.FromArgb(244, 246, 248);
+        BackColor = Color.FromArgb(247, 249, 250);
         Name = "DashboardScreen";
         Size = new Size(1000, 640);
         ((System.ComponentModel.ISupportInitialize)grid).EndInit();
@@ -358,6 +368,7 @@ partial class DashboardScreen
     private Label lblOutsideNote;
     private Panel pnlTop;
     private Label lblTitle;
+    private Label lblSubtitle;
     private FlowLayoutPanel pnlTools;
     private Button btnRefresh;
     private Button btnCancelRequest;

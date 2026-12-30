@@ -8,6 +8,11 @@ public partial class DashboardScreen : UserControl, IScreen
     {
         InitializeComponent();
         _app = app;
+        lblSubtitle.Text = $"Welcome back, {app.Session.FullName}. Here is today's hostel overview.";
+        crdOccupancy.Paint += (_, e) => DrawAccent(e, Color.FromArgb(0, 150, 136));
+        crdDues.Paint += (_, e) => DrawAccent(e, Color.FromArgb(255, 143, 0));
+        crdApprovals.Paint += (_, e) => DrawAccent(e, Color.FromArgb(63, 81, 181));
+        crdOutside.Paint += (_, e) => DrawAccent(e, Color.FromArgb(198, 40, 40));
         var checker = app.Session.Is(Role.Warden, Role.Admin);
         lblApprovalsCaption.Text = checker ? "Waiting for my decision" : "My pending requests";
         crdDues.Visible = app.Session.Is(Role.Admin, Role.Warden, Role.Accountant);
@@ -39,5 +44,11 @@ public partial class DashboardScreen : UserControl, IScreen
     {
         if (Ui.Selected<int>(grid, "ActionId") is not { } id) return;
         if (Ui.Confirm("Cancel this request? You can submit a new one afterwards.") && Ui.Try(() => _app.Approvals.Cancel(id))) Ui.Try(Reload);
+    }
+
+    private static void DrawAccent(PaintEventArgs e, Color color)
+    {
+        using var brush = new SolidBrush(color);
+        e.Graphics.FillRectangle(brush, 0, 0, e.ClipRectangle.Width, 4);
     }
 }
