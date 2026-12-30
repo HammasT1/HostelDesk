@@ -15,7 +15,8 @@ public partial class MainForm : Form, IMessageFilter
         _app = app;
         lblUser.Text = $"{app.Session.FullName}\n{Ui.Words(app.Session.Role.ToString())}";
         Text = $"HostelDesk - {app.Settings.HostelName}";
-        btnPassword.FlatAppearance.BorderColor = btnLogout.FlatAppearance.BorderColor = Color.FromArgb(84, 110, 122);
+        btnPassword.FlatAppearance.BorderColor = btnLogout.FlatAppearance.BorderColor = Color.FromArgb(76, 96, 110);
+        btnPassword.FlatAppearance.MouseOverBackColor = btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(45, 64, 77);
         BuildMenu();
 
         Application.AddMessageFilter(this);
@@ -54,11 +55,12 @@ public partial class MainForm : Form, IMessageFilter
         if (roles.Length > 0 && !_app.Session.Is(roles)) return;
         var button = new Button
         {
-            Text = text, Size = new Size(LogicalToDeviceUnits(210), LogicalToDeviceUnits(38)), Margin = Padding.Empty,
-            Padding = new Padding(12, 0, 0, 0), TextAlign = ContentAlignment.MiddleLeft, FlatStyle = FlatStyle.Flat, ForeColor = Color.White
+            Text = text, Size = new Size(LogicalToDeviceUnits(238), LogicalToDeviceUnits(42)), Margin = new Padding(8, 2, 8, 2),
+            Padding = new Padding(16, 0, 8, 0), TextAlign = ContentAlignment.MiddleLeft, FlatStyle = FlatStyle.Flat,
+            ForeColor = Color.FromArgb(226, 232, 236), Font = new Font("Segoe UI", 10F), Cursor = Cursors.Hand
         };
         button.FlatAppearance.BorderSize = 0;
-        button.FlatAppearance.MouseOverBackColor = Color.FromArgb(55, 71, 79);
+        button.FlatAppearance.MouseOverBackColor = Color.FromArgb(45, 64, 77);
         button.Click += (_, _) => Ui.Try(() => Open(button, create));
         pnlMenu.Controls.Add(button);
     }
@@ -75,7 +77,7 @@ public partial class MainForm : Form, IMessageFilter
         old.ForEach(c => c.Dispose());
         pnlContent.Controls.Add(screen);
         foreach (Control item in pnlMenu.Controls)
-            item.BackColor = item == button ? Color.FromArgb(0, 121, 107) : pnlMenu.BackColor;
+            item.BackColor = item == button ? Color.FromArgb(0, 150, 136) : pnlMenu.BackColor;
         ((IScreen)screen).Reload();
         screen.SelectNextControl(null, true, true, true, false);
     }

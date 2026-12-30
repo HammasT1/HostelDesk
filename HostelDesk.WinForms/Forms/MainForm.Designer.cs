@@ -39,7 +39,7 @@ partial class MainForm
         // 
         // pnlContent
         // 
-        pnlContent.BackColor = Color.FromArgb(244, 246, 248);
+        pnlContent.BackColor = Color.FromArgb(247, 249, 250);
         pnlContent.Dock = DockStyle.Fill;
         pnlContent.Name = "pnlContent";
         pnlContent.TabIndex = 0;
@@ -49,10 +49,10 @@ partial class MainForm
         pnlSide.Controls.Add(pnlMenu);
         pnlSide.Controls.Add(pnlUser);
         pnlSide.Controls.Add(lblBrand);
-        pnlSide.BackColor = Color.FromArgb(38, 50, 56);
+        pnlSide.BackColor = Color.FromArgb(27, 40, 54);
         pnlSide.Dock = DockStyle.Left;
         pnlSide.Name = "pnlSide";
-        pnlSide.Size = new Size(210, 700);
+        pnlSide.Size = new Size(256, 700);
         pnlSide.TabIndex = 1;
         // 
         // pnlMenu
@@ -71,25 +71,27 @@ partial class MainForm
         pnlUser.Controls.Add(btnLogout);
         pnlUser.Dock = DockStyle.Bottom;
         pnlUser.Name = "pnlUser";
-        pnlUser.Size = new Size(210, 132);
+        pnlUser.BackColor = Color.FromArgb(31, 48, 62);
+        pnlUser.Size = new Size(256, 132);
         pnlUser.TabIndex = 3;
         // 
         // lblUser
         // 
         lblUser.AutoSize = false;
-        lblUser.ForeColor = Color.White;
-        lblUser.Location = new Point(16, 8);
+        lblUser.ForeColor = Color.FromArgb(226, 232, 236);
+        lblUser.Location = new Point(18, 8);
         lblUser.Name = "lblUser";
-        lblUser.Size = new Size(188, 42);
+        lblUser.Size = new Size(220, 42);
         lblUser.Text = "User";
         // 
         // btnPassword
         // 
         btnPassword.FlatStyle = FlatStyle.Flat;
         btnPassword.ForeColor = Color.White;
-        btnPassword.Location = new Point(12, 54);
+        btnPassword.BackColor = Color.FromArgb(31, 48, 62);
+        btnPassword.Location = new Point(14, 54);
         btnPassword.Name = "btnPassword";
-        btnPassword.Size = new Size(186, 32);
+        btnPassword.Size = new Size(228, 32);
         btnPassword.TabIndex = 4;
         btnPassword.Text = "Change password";
         btnPassword.Click += btnPassword_Click;
@@ -98,9 +100,10 @@ partial class MainForm
         // 
         btnLogout.FlatStyle = FlatStyle.Flat;
         btnLogout.ForeColor = Color.White;
-        btnLogout.Location = new Point(12, 92);
+        btnLogout.BackColor = Color.FromArgb(31, 48, 62);
+        btnLogout.Location = new Point(14, 92);
         btnLogout.Name = "btnLogout";
-        btnLogout.Size = new Size(186, 32);
+        btnLogout.Size = new Size(228, 32);
         btnLogout.TabIndex = 5;
         btnLogout.Text = "Log out";
         btnLogout.Click += btnLogout_Click;
@@ -108,11 +111,11 @@ partial class MainForm
         // lblBrand
         // 
         lblBrand.Dock = DockStyle.Top;
-        lblBrand.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold);
+        lblBrand.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold);
         lblBrand.ForeColor = Color.White;
         lblBrand.Name = "lblBrand";
-        lblBrand.Padding = new Padding(12, 0, 0, 0);
-        lblBrand.Size = new Size(210, 58);
+        lblBrand.Padding = new Padding(18, 0, 0, 0);
+        lblBrand.Size = new Size(256, 72);
         lblBrand.Text = "HostelDesk";
         lblBrand.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -126,7 +129,7 @@ partial class MainForm
         Controls.Add(pnlContent);
         Controls.Add(pnlSide);
         ClientSize = new Size(1240, 700);
-        MinimumSize = new Size(1100, 640);
+        MinimumSize = new Size(1120, 640);
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "HostelDesk";
