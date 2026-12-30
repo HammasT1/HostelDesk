@@ -27,6 +27,7 @@ partial class LoginForm
         lblBrand = new Label();
         lblTagline = new Label();
         lblTitle = new Label();
+        lblSubtitle = new Label();
         lblUsername = new Label();
         txtUsername = new TextBox();
         lblPassword = new Label();
@@ -42,7 +43,7 @@ partial class LoginForm
         // 
         pnlBrand.Controls.Add(lblBrand);
         pnlBrand.Controls.Add(lblTagline);
-        pnlBrand.BackColor = Color.FromArgb(38, 50, 56);
+        pnlBrand.BackColor = Color.FromArgb(27, 40, 54);
         pnlBrand.Dock = DockStyle.Left;
         pnlBrand.Name = "pnlBrand";
         pnlBrand.Size = new Size(230, 330);
@@ -51,7 +52,7 @@ partial class LoginForm
         // lblBrand
         // 
         lblBrand.AutoSize = true;
-        lblBrand.Font = new Font("Segoe UI Semibold", 20F, FontStyle.Bold);
+        lblBrand.Font = new Font("Segoe UI Semibold", 22F, FontStyle.Bold);
         lblBrand.ForeColor = Color.White;
         lblBrand.Location = new Point(22, 120);
         lblBrand.Name = "lblBrand";
@@ -70,9 +71,17 @@ partial class LoginForm
         lblTitle.AutoSize = true;
         lblTitle.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold);
         lblTitle.ForeColor = Color.FromArgb(38, 50, 56);
-        lblTitle.Location = new Point(262, 34);
+        lblTitle.Location = new Point(262, 28);
         lblTitle.Name = "lblTitle";
         lblTitle.Text = "Log in";
+        // 
+        // lblSubtitle
+        // 
+        lblSubtitle.AutoSize = true;
+        lblSubtitle.ForeColor = Color.FromArgb(96, 110, 118);
+        lblSubtitle.Location = new Point(264, 58);
+        lblSubtitle.Name = "lblSubtitle";
+        lblSubtitle.Text = "Welcome back. Sign in to continue.";
         // 
         // lblUsername
         // 
@@ -86,6 +95,7 @@ partial class LoginForm
         txtUsername.Location = new Point(266, 108);
         txtUsername.MaxLength = 200;
         txtUsername.Name = "txtUsername";
+        txtUsername.PlaceholderText = "Enter your username";
         txtUsername.Size = new Size(270, 27);
         txtUsername.TabIndex = 1;
         // 
@@ -101,6 +111,7 @@ partial class LoginForm
         txtPassword.Location = new Point(266, 168);
         txtPassword.MaxLength = 72;
         txtPassword.Name = "txtPassword";
+        txtPassword.PlaceholderText = "Enter your password";
         txtPassword.Size = new Size(270, 27);
         txtPassword.TabIndex = 2;
         txtPassword.UseSystemPasswordChar = true;
@@ -126,6 +137,8 @@ partial class LoginForm
         btnLogin.TabIndex = 3;
         btnLogin.Text = "Log in";
         btnLogin.UseVisualStyleBackColor = false;
+        btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 150, 136);
+        btnLogin.Cursor = Cursors.Hand;
         btnLogin.Click += btnLogin_Click;
         // 
         // btnSignup
@@ -140,6 +153,8 @@ partial class LoginForm
         btnSignup.TabIndex = 4;
         btnSignup.Text = "Sign up";
         btnSignup.UseVisualStyleBackColor = false;
+        btnSignup.FlatAppearance.MouseOverBackColor = Color.FromArgb(232, 247, 245);
+        btnSignup.Cursor = Cursors.Hand;
         btnSignup.Click += btnSignup_Click;
         // 
         // btnExit
@@ -155,6 +170,8 @@ partial class LoginForm
         btnExit.TabIndex = 5;
         btnExit.Text = "Exit";
         btnExit.UseVisualStyleBackColor = false;
+        btnExit.FlatAppearance.MouseOverBackColor = Color.FromArgb(244, 246, 248);
+        btnExit.Cursor = Cursors.Hand;
         // 
         // LoginForm
         // 
@@ -163,6 +180,7 @@ partial class LoginForm
         AutoScaleMode = AutoScaleMode.Dpi;
         Controls.Add(pnlBrand);
         Controls.Add(lblTitle);
+        Controls.Add(lblSubtitle);
         Controls.Add(lblUsername);
         Controls.Add(txtUsername);
         Controls.Add(lblPassword);
@@ -191,6 +209,7 @@ partial class LoginForm
     private Label lblBrand;
     private Label lblTagline;
     private Label lblTitle;
+    private Label lblSubtitle;
     private Label lblUsername;
     private TextBox txtUsername;
     private Label lblPassword;
