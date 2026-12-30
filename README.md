@@ -3,6 +3,33 @@
 Hostel Room, Mess Billing and Gate-Pass Management System.
 C# 12, .NET 8, Windows Forms, SQL Server. Visual Programming semester project, UET Taxila.
 
+## Project overview
+
+HostelDesk is a role-based desktop application for managing hostel operations in one place. It keeps student and room records, handles room allocation requests, calculates bills, records payments, manages gate passes, and preserves approval and security history.
+
+### Main features
+
+- Public account signup with validation and Supervisor accounts by default.
+- Role-based access for Admin, Warden, Hostel Supervisor, Accountant, and Gate Guard.
+- Room allocation, transfers, vacancies, and room-history tracking.
+- Rent, electricity, mess, fine, discount, payment, refund, and advance-credit handling.
+- Approval workflows with four-eyes protection: the request maker cannot approve their own request.
+- Gate-pass exit and return tracking with automatic late-return fine requests.
+- Admin password reset and security audit log.
+- Database backup and restore with confirmation and validation.
+- Dashboard occupancy, dues, approvals, and outside-student indicators.
+- PDF reports and 40 MSTest integration tests.
+
+### Technology stack
+
+- C# 12 and .NET 8
+- Windows Forms
+- SQL Server Express LocalDB
+- Microsoft.Data.SqlClient
+- BCrypt password hashing
+- MSTest integration tests
+- QuestPDF report generation
+
 ## Run it
 
 1. You need **Visual Studio 2022 or newer** (not VS Code) with the **.NET desktop development** workload.
@@ -37,6 +64,27 @@ The first start creates the `HostelDesk` database with sample data.
 5. **Mess bills.** Mess billing > November 2026 > Generate mess bills. Run it again: nobody is billed twice. Bilal's credit is already used on his new bill.
 6. **Late return.** As `guard`, log the return of Taha Siddiqui, who is overdue. A fine request goes to the Warden.
 7. **Reports.** As `accountant`, show a student statement and export it to PDF.
+
+## Suggested presentation flow
+
+1. Start with the dashboard and explain the role-based navigation.
+2. Log in as `supervisor` and submit a room-transfer request.
+3. Log in as `warden` and approve the request, showing that the maker/checker rule is enforced.
+4. Log in as `accountant` and demonstrate a pro-rata bill, partial payment, and advance credit.
+5. Log in as `guard`, record a late return, and show the resulting fine request.
+6. Log in as `admin` and show password reset, the security audit log, and backup confirmation.
+7. End by showing the 40 passing integration tests and the layered project structure.
+
+## Project structure
+
+| Project | Responsibility |
+|---|---|
+| `HostelDesk.WinForms` | Windows Forms screens, forms, navigation, and user interaction |
+| `HostelDesk.Business` | Services, validation, authorization, approvals, billing, and audit behavior |
+| `HostelDesk.Data` | SQL connection handling, database initialization, and repositories |
+| `HostelDesk.Tests` | MSTest integration tests against a separate test database |
+
+For a polished submission, add screenshots of the dashboard, approval centre, billing screen, audit log, and backup screen to the repository or presentation slides.
 
 ## Guide for each role
 
