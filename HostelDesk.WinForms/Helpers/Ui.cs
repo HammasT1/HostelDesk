@@ -116,8 +116,13 @@ internal static class Ui
         grid.GridColor = Color.FromArgb(228, 233, 236);
         grid.RowTemplate.Height = 32;
         grid.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
+        grid.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+        grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 252, 253);
         grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(207, 232, 229);
         grid.DefaultCellStyle.SelectionForeColor = Color.Black;
+        grid.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 250);
+        grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(38, 50, 56);
+        grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(38, 50, 56);
         grid.CellFormatting += FormatCell;
     }
 
