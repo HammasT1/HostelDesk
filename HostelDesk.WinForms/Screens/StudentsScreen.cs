@@ -11,6 +11,12 @@ public partial class StudentsScreen : UserControl, IScreen
         btnAdd.Visible = btnEdit.Visible = btnAllocate.Visible = btnTransfer.Visible = btnVacate.Visible = app.Session.Is(Role.Supervisor);
     }
 
+    private void btnProfile_Click(object? sender, EventArgs e)
+    {
+        if (Ui.Selected<int>(grid, "StudentId") is { } id)
+            using (var profile = new StudentProfileForm(_app, id)) profile.ShowDialog(this);
+    }
+
     public void Reload() => Ui.Fill(grid, _app.Allocations.StudentList(), txtSearch.Text);
 
     private void txtSearch_TextChanged(object? sender, EventArgs e) => Ui.Search(grid, txtSearch.Text);

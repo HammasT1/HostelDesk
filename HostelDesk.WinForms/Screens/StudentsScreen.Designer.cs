@@ -34,6 +34,7 @@ partial class StudentsScreen
         btnTransfer = new Button();
         btnVacate = new Button();
         btnHistory = new Button();
+        btnProfile = new Button();
         ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
         pnlTop.SuspendLayout();
         pnlTools.SuspendLayout();
@@ -83,6 +84,7 @@ partial class StudentsScreen
         pnlTools.Controls.Add(btnTransfer);
         pnlTools.Controls.Add(btnVacate);
         pnlTools.Controls.Add(btnHistory);
+        pnlTools.Controls.Add(btnProfile);
         pnlTools.Dock = DockStyle.Bottom;
         pnlTools.Name = "pnlTools";
         pnlTools.Padding = new Padding(16, 2, 16, 2);
@@ -182,6 +184,20 @@ partial class StudentsScreen
         btnHistory.UseVisualStyleBackColor = false;
         btnHistory.Click += btnHistory_Click;
         // 
+        // btnProfile
+        // 
+        btnProfile.FlatAppearance.BorderColor = Color.FromArgb(200, 208, 212);
+        btnProfile.BackColor = Color.White;
+        btnProfile.FlatStyle = FlatStyle.Flat;
+        btnProfile.ForeColor = Color.FromArgb(38, 50, 56);
+        btnProfile.Margin = new Padding(4, 3, 4, 3);
+        btnProfile.Name = "btnProfile";
+        btnProfile.Size = new Size(90, 32);
+        btnProfile.TabIndex = 10;
+        btnProfile.Text = "Profile";
+        btnProfile.UseVisualStyleBackColor = false;
+        btnProfile.Click += btnProfile_Click;
+        // 
         // StudentsScreen
         // 
         AutoScaleDimensions = new SizeF(96F, 96F);
@@ -213,4 +229,5 @@ partial class StudentsScreen
     private Button btnTransfer;
     private Button btnVacate;
     private Button btnHistory;
+    private Button btnProfile;
 }
