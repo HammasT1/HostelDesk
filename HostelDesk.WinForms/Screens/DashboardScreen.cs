@@ -8,6 +8,7 @@ public partial class DashboardScreen : UserControl, IScreen
     {
         InitializeComponent();
         _app = app;
+        pnlOccupancyBar.Paint += PaintOccupancyBar;
         lblSubtitle.Text = $"Welcome back, {app.Session.FullName}. Here is today's hostel overview.";
         crdOccupancy.Paint += (_, e) => DrawAccent(e, Color.FromArgb(0, 150, 136));
         crdDues.Paint += (_, e) => DrawAccent(e, Color.FromArgb(255, 143, 0));
@@ -29,6 +30,8 @@ public partial class DashboardScreen : UserControl, IScreen
         lblOccupancyNote.ForeColor = occupancyRate >= .9m
             ? Color.FromArgb(198, 40, 40)
             : Color.FromArgb(96, 110, 118);
+        pnlOccupancyBar.Tag = occupancyRate;
+        pnlOccupancyBar.Invalidate();
         lblDues.Text = $"Rs {f.TotalDues ?? 0:N0}";
         lblDuesNote.Text = "Unpaid by all payers";
         lblApprovals.Text = $"{f.PendingApprovals ?? f.MyPending}";
@@ -50,5 +53,15 @@ public partial class DashboardScreen : UserControl, IScreen
     {
         using var brush = new SolidBrush(color);
         e.Graphics.FillRectangle(brush, 0, 0, e.ClipRectangle.Width, 4);
+    }
+
+    private static void PaintOccupancyBar(object? sender, PaintEventArgs e)
+    {
+        var bar = (Panel)sender!;
+        var rate = bar.Tag is decimal value ? Math.Clamp(value, 0, 1) : 0;
+        using var background = new SolidBrush(Color.FromArgb(229, 236, 238));
+        using var fill = new SolidBrush(rate >= .9m ? Color.FromArgb(198, 40, 40) : Color.FromArgb(0, 150, 136));
+        e.Graphics.FillRectangle(background, 0, 0, bar.Width, bar.Height);
+        e.Graphics.FillRectangle(fill, 0, 0, (int)(bar.Width * rate), bar.Height);
     }
 }

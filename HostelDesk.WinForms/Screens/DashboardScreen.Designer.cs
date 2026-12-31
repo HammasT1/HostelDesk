@@ -30,6 +30,7 @@ partial class DashboardScreen
         lblOccupancyCaption = new Label();
         lblOccupancy = new Label();
         lblOccupancyNote = new Label();
+        pnlOccupancyBar = new Panel();
         crdDues = new Panel();
         lblDuesCaption = new Label();
         lblDues = new Label();
@@ -110,6 +111,7 @@ partial class DashboardScreen
         crdOccupancy.Controls.Add(lblOccupancyCaption);
         crdOccupancy.Controls.Add(lblOccupancy);
         crdOccupancy.Controls.Add(lblOccupancyNote);
+        crdOccupancy.Controls.Add(pnlOccupancyBar);
         crdOccupancy.BackColor = Color.White;
         crdOccupancy.Dock = DockStyle.Fill;
         crdOccupancy.Margin = new Padding(6);
@@ -140,6 +142,14 @@ partial class DashboardScreen
         lblOccupancyNote.Location = new Point(14, 72);
         lblOccupancyNote.Name = "lblOccupancyNote";
         lblOccupancyNote.Text = "";
+        // 
+        // pnlOccupancyBar
+        // 
+        pnlOccupancyBar.BackColor = Color.Transparent;
+        pnlOccupancyBar.Location = new Point(14, 98);
+        pnlOccupancyBar.Name = "pnlOccupancyBar";
+        pnlOccupancyBar.Size = new Size(210, 10);
+        pnlOccupancyBar.TabIndex = 5;
         // 
         // crdDues
         // 
@@ -354,6 +364,7 @@ partial class DashboardScreen
     private Label lblOccupancyCaption;
     private Label lblOccupancy;
     private Label lblOccupancyNote;
+    private Panel pnlOccupancyBar;
     private Panel crdDues;
     private Label lblDuesCaption;
     private Label lblDues;
